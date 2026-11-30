@@ -8,6 +8,9 @@ on:
     - cron: "12 11-22 * * 1-6"
     - cron: "24 11-22 * * 1-6"
     - cron: "36 11-22 * * 1-6"
+  # el Worker de Cloudflare (set-worker) dispara esto a los :05 y :20 de cada hora: GitHub dejó de correr los cron con regularidad (26-11-2026)
+  repository_dispatch:
+    types: [tasa]
   workflow_dispatch:
     inputs:
       modo:
