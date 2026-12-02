@@ -19,7 +19,8 @@ all.VECL = await getRate("VECL");
 const R = Object.fromEntries(Object.entries(all).map(([k, v]) => [k, v.rate]));
 const Rs = Object.fromEntries(Object.entries(all).map(([k, v]) => [k, v.raw])); // tasa tal cual viene de la API
 const S = await getAllSeries(); // historial de 48 h para los gráficos
-const T = aplicarTramos(R, Rs); // Chile → Venezuela: 4 decimales y tramos
+const T0 = aplicarTramos(R, Rs); // Chile → Venezuela: 4 decimales (tramos al mayor solo si config.json → mostrarTramos)
+const T = JSON.parse(fs.readFileSync("config.json", "utf8")).mostrarTramos ? T0 : undefined;
 // fecha de hoy en Chile (las piezas muestran el día real)
 const [Y, M, D] = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago" }).format(new Date()).split("-").map(Number);
 const hoy = new Date(Date.UTC(Y, M - 1, D));

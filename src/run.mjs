@@ -100,7 +100,8 @@ async function main() {
   const hh = all.CLVE.hh;
   const S = set === "F" || S0?.conGraficos ? await getAllSeries() : {}; // historial solo para el juego con gráficos
   const T = aplicarTramos(R, Rs); // Chile → Venezuela: 4 decimales y tramos de 250.000 / 500.000
-  const x = { d: dia, hh, R, Rs, S, T, v: variacion };
+  // tasas al mayor (250.000 / 500.000) quitadas de los diseños el 02-12-2026: se activan con config.json → mostrarTramos
+  const x = { d: dia, hh, R, Rs, S, T: cfg.mostrarTramos ? T : undefined, v: variacion };
 
   const files = [];
   fs.mkdirSync("out", { recursive: true });
