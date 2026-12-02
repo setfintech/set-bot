@@ -8,8 +8,9 @@ import { STORIES_C, FEEDS_C } from "./disenos_c.mjs";
 import { STORIES_D, FEEDS_D } from "./disenos_d.mjs";
 import { STORIES_E, FEEDS_E } from "./disenos_e.mjs";
 import { STORIES_F, FEEDS_F } from "./disenos_f.mjs";
-const STORIES = { ...SA, ...STORIES_B, ...STORIES_C, ...STORIES_D, ...STORIES_E, ...STORIES_F };
-Object.assign(FEEDS, FEEDS_C, FEEDS_D, FEEDS_E, FEEDS_F);
+import { STORIES_N, FEEDS_N } from "./disenos_n.mjs";
+const STORIES = { ...SA, ...STORIES_B, ...STORIES_C, ...STORIES_D, ...STORIES_E, ...STORIES_F, ...STORIES_N };
+Object.assign(FEEDS, FEEDS_C, FEEDS_D, FEEDS_E, FEEDS_F, FEEDS_N);
 import { renderPage, closeBrowser } from "./render.mjs";
 import { aplicarTramos } from "./tasa_set.mjs";
 

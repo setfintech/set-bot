@@ -8,6 +8,7 @@ import { STORIES_C, FEEDS_C } from "./disenos_c.mjs";
 import { STORIES_D, FEEDS_D } from "./disenos_d.mjs";
 import { STORIES_E, FEEDS_E } from "./disenos_e.mjs";
 import { STORIES_F, FEEDS_F } from "./disenos_f.mjs";
+import { STORIES_N, FEEDS_N } from "./disenos_n.mjs";
 
 export const CORRIDOR_ORDER = ["CLVE", "CLVE", "CLPE", "CLVE", "CLCO", "PEVE", "CLVE", "COVE", "TODOS", "CLVE"];
 export const SETS = {
@@ -16,6 +17,7 @@ export const SETS = {
   E: { stories: ["E01", "E02", "E03", "E04", "E05", "E06", "E07", "E08", "E09", "E10"].map((k) => STORIES_E[k]), feed: FEEDS_E.F5, feedTipo: "uno" }, // lunes
   D: { stories: ["D01", "D02", "D03", "D04", "D05", "D06", "D07", "D08", "D09", "D10"].map((k) => STORIES_D[k]), feed: FEEDS_D.F4, feedTipo: "tres" }, // sábado
   C: { stories: ["C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10"].map((k) => STORIES_C[k]), feed: FEEDS_C.F3, feedTipo: "uno" }, // viernes
+  N: { stories: ["N01", "N02", "N03", "N04", "N05", "N06", "N07", "N08", "N09", "N10"].map((k) => STORIES_N[k]), feed: FEEDS_N.F7, feedTipo: "uno" }, // piloto SET × VezMoney (02-12-2026), aún sin día asignado
   B: { stories: ["B01", "B02", "B03", "B04", "B05", "B06", "B07", "B08", "B09", "B10"].map((k) => STORIES_B[k]), feed: FEEDS.F2, feedTipo: "tres" }, // jueves
 };
 export const listo = (k) => !!(SETS[k] && SETS[k].stories && SETS[k].stories.every(Boolean) && SETS[k].feed);
