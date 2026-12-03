@@ -9,13 +9,13 @@ import { STORIES_D, FEEDS_D } from "./disenos_d.mjs";
 import { STORIES_E, FEEDS_E } from "./disenos_e.mjs";
 import { STORIES_F, FEEDS_F } from "./disenos_f.mjs";
 import { STORIES_N, FEEDS_N } from "./disenos_n.mjs";
-import { STORIES_NAV, FEEDS_NAV } from "./disenos_navidad.mjs";
-const STORIES = { ...SA, ...STORIES_B, ...STORIES_C, ...STORIES_D, ...STORIES_E, ...STORIES_F, ...STORIES_N, ...STORIES_NAV };
-Object.assign(FEEDS, FEEDS_C, FEEDS_D, FEEDS_E, FEEDS_F, FEEDS_N, FEEDS_NAV);
+import { STORIES_NAV, FEEDS_NAV, STORIES_NAVFOTO, POSTS_SALUDO } from "./disenos_navidad.mjs";
+const STORIES = { ...SA, ...STORIES_B, ...STORIES_C, ...STORIES_D, ...STORIES_E, ...STORIES_F, ...STORIES_N, ...STORIES_NAV, ...STORIES_NAVFOTO };
+Object.assign(FEEDS, FEEDS_C, FEEDS_D, FEEDS_E, FEEDS_F, FEEDS_N, FEEDS_NAV, POSTS_SALUDO);
 import { renderPage, closeBrowser } from "./render.mjs";
 import { aplicarTramos } from "./tasa_set.mjs";
 
-const HORAS = new Proxy({}, { get: (_, id) => /^NV/.test(id) ? ["09:00", "13:00", "18:00"][Number(String(id).slice(-1)) - 1] : `${String(8 + Number(String(id).slice(1))).padStart(2, "0")}:00` }); // S01/B01 → 09:00 … S10/B10 → 18:00
+const HORAS = new Proxy({}, { get: (_, id) => /^N[VHF]/.test(id) ? ["09:00", "13:00", "18:00"][Number(String(id).slice(-1)) - 1] : `${String(8 + Number(String(id).slice(1))).padStart(2, "0")}:00` }); // S01/B01 → 09:00 … S10/B10 → 18:00
 const all = await getAll();
 all.VECL = await getRate("VECL");
 const R = Object.fromEntries(Object.entries(all).map(([k, v]) => [k, v.rate]));

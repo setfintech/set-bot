@@ -34,7 +34,7 @@ const gorro = (x, y, s, r = -18) => `<svg style="position:absolute;left:${x}px;t
 
 const CSS = `.chip{display:inline-flex;align-items:center;gap:12px;background:#fff;color:#0E5A2C;border-radius:999px;padding:12px 26px 14px 14px;font-size:28px;box-shadow:0 10px 24px rgba(0,30,10,.25)}
 .legal{position:absolute;left:110px;right:110px;text-align:center;font-size:22px;font-weight:600;line-height:1.35}
-.tit{position:absolute;left:70px;right:70px;font-size:90px;line-height:1.04;letter-spacing:-1px}
+.tit{position:absolute;left:70px;right:70px;font-size:90px;line-height:1.04;letter-spacing:-1px;text-shadow:0 4px 18px rgba(0,30,10,.55)}
 .mo{color:#FCE27A}.card{position:absolute;left:70px;right:70px;background:#fff;border-radius:36px;color:#1F2A22;padding:26px 40px;box-shadow:0 30px 60px rgba(0,30,10,.35)}
 .row{display:flex;align-items:center;justify-content:space-between;font-size:36px;padding:16px 0;border-bottom:2px solid #EEF3EC}.row:last-child{border:0}.row b{color:#00913E}
 .noche{position:absolute;inset:0;background:radial-gradient(1100px 900px at 50% 25%,#1f7a3f 0%,#0E5A2C 55%,#083a1c 100%)}`;
@@ -123,3 +123,71 @@ ${gorro(820, 40, 200, 16)}${regalo(60, 1080, 170, 170)}${legal(x.hh, "#fff", 40)
 
 export const STORIES_NAV = { NVA1, NVA2, NVA3, NVB1, NVB2, NVB3 };
 export const FEEDS_NAV = { NVF1, NVF2 };
+
+// ───────── Versión con fotos reales (04-12-2026, pedido de Francisco: "más humano, más de familia") ─────────
+// NH* = Navidad (7 al 24 de diciembre), alternando A y B por día · NF* = fin de año (26 al 31) · PNAV / PANO = posts de saludo (no son de tasa).
+// Fotos: assets/fotos/navidad (Unsplash, créditos en assets/fotos/CREDITOS.txt).
+const fotoN = (f, pos = "center", st = "") => `<div style="position:absolute;inset:0;background:url(assets/fotos/navidad/${f}.jpg) ${pos}/cover no-repeat;${st}"></div>`;
+const veloN = (h = 1050, c = "14,90,44") => `<div style="position:absolute;left:0;right:0;bottom:0;height:${h + 200}px;background:linear-gradient(180deg,rgba(${c},0) 0%,rgba(${c},.55) 18%,rgba(${c},.94) 38%,rgb(${c}) 100%)"></div>`;
+const cintaN = (t, st = "") => `<div style="position:absolute;background:#E0302B;color:#fff;font-size:38px;padding:14px 30px 18px;border-radius:22px;transform:rotate(-4deg);box-shadow:0 12px 26px rgba(0,0,0,.3);${st}">${t}</div>`;
+const tasaN = (x, c, k, top, extra = "") => { const r = x.R[k]; return `<div style="position:absolute;left:70px;right:70px;top:${top}px">${chip(x, c)}
+<div class="num" style="font-size:150px;line-height:1;letter-spacing:-3px;margin-top:20px">${rateTxt(x.Rs[k])}<span style="font-size:58px"> ${c.ub}</span></div>
+<div style="font-size:38px;margin-top:16px">${extra || `Con <b class="mo">${amtA(c, 100000)}</b> reciben <b class="mo">${recv(c, r, 100000)}</b>`}</div></div>`; };
+const faltanAno = (d) => Math.round((Date.UTC(d.getUTCFullYear() + 1, 0, 1) - Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())) / 86400000);
+
+// mañana · cena de Nochebuena
+export const NHA1 = (x) => page(1080, 1920, CSS, `${fotoN("cena_nochebuena", "50% 30%")}${veloN(1000)}${logo(240)}${copos([[900, 250, 60, .7]])}
+<div class="tit" style="top:880px;font-size:84px">Que en esa mesa <span class="mo">no falte nada</span></div>
+${tasaN(x, CORR.CLVE, "CLVE", 1090)}${cta(1490)}${legal(x.hh)}`);
+// mediodía · decorando el árbol (Colombia)
+export const NHA2 = (x) => page(1080, 1920, CSS, `${fotoN("decorando_arbol", "40% 40%")}${veloN(1000)}${logo(240)}
+${cintaN("Aguinaldo", "right:70px;top:250px")}
+<div class="tit" style="top:880px;font-size:80px">Tu aguinaldo <span class="mo">viaja a Colombia</span></div>
+${tasaN(x, CORR.CLCO, "CLCO", 1090)}${cta(1490)}${legal(x.hh)}`);
+// cierre · abrazo frente al árbol + cuenta regresiva
+export const NHA3 = (x) => { const f = faltan(x.d); return page(1080, 1920, CSS, `${fotoN("abrazo_arbol", "50% 40%")}${veloN(1050)}${logo(240)}
+<div style="position:absolute;right:70px;top:240px;width:240px;background:#fff;border-radius:28px;overflow:hidden;text-align:center;color:#0E5A2C;box-shadow:0 16px 30px rgba(0,0,0,.35)">
+<div style="background:#E0302B;color:#fff;font-size:28px;padding:10px 0">${f > 1 ? "Faltan" : f === 1 ? "Falta" : "Hoy es"}</div><div class="num" style="font-size:${f > 0 ? 110 : 44}px;line-height:1.15;padding:${f > 0 ? 0 : 24}px 0">${f > 0 ? f : "Navidad"}</div><div style="font-size:24px;padding-bottom:14px">${f > 0 ? (f === 1 ? "día para Navidad" : "días para Navidad") : ""}</div></div>
+<div class="tit" style="top:860px;font-size:78px">Hoy enviamos hasta las <span class="mo">${cierre(x.d)}</span></div>
+${tasaN(x, CORR.CLVE, "CLVE", 1070)}${cta(1490)}${legal(x.hh)}`); };
+// mañana B · foto del árbol con el celular (para mandársela a la familia)
+export const NHB1 = (x) => page(1080, 1920, CSS, `${fotoN("celular_arbol", "50% 35%")}${veloN(1000)}${logo(240)}${copos([[880, 260, 56, .7]])}
+<div class="tit" style="top:870px;font-size:82px">¡Feliz Navidad <span class="mo">desde Chile!</span></div>
+${tasaN(x, CORR.CLVE, "CLVE", 1080)}${cta(1490)}${legal(x.hh)}`);
+// mediodía B · regalos bajo el árbol (Colombia)
+export const NHB2 = (x) => page(1080, 1920, CSS, `${fotoN("regalos_arbol", "50% 40%")}${veloN(1000)}${logo(240)}
+<div class="tit" style="top:870px;font-size:80px">El mejor regalo <span class="mo">llega a Colombia</span></div>
+${tasaN(x, CORR.CLCO, "CLCO", 1080)}${cta(1490)}${legal(x.hh)}`);
+// cierre B · familia junto al árbol + hallacas
+export const NHB3 = (x) => page(1080, 1920, CSS, `${fotoN("familia_arbol", "50% 40%")}${veloN(1050)}${logo(240)}
+${cintaN(`Hoy hasta las ${cierre(x.d)}`, "right:70px;top:250px")}
+<div class="tit" style="top:880px;font-size:80px">Para las hallacas <span class="mo">de diciembre</span></div>
+${tasaN(x, CORR.CLVE, "CLVE", 1080)}${cta(1490)}${legal(x.hh)}`);
+// fin de año · mañana: brindis
+export const NFA1 = (x) => page(1080, 1920, CSS, `${fotoN("brindis", "50% 30%")}${veloN(1000)}${logo(240)}
+<div class="tit" style="top:880px;font-size:82px">Cerremos el año <span class="mo">en familia</span></div>
+${tasaN(x, CORR.CLVE, "CLVE", 1080)}${cta(1490)}${legal(x.hh)}`);
+// fin de año · mediodía: mamá e hija (Colombia)
+export const NFA2 = (x) => page(1080, 1920, CSS, `${fotoN("mama_hija_arbol", "60% 30%")}${veloN(1000)}${logo(240)}
+<div class="tit" style="top:880px;font-size:78px">Un año más <span class="mo">cuidando a los tuyos</span></div>
+${tasaN(x, CORR.CLCO, "CLCO", 1080)}${cta(1490)}${legal(x.hh)}`);
+// fin de año · cierre: bengalas + cuenta regresiva al año nuevo
+export const NFA3 = (x) => { const f = faltanAno(x.d), y = x.d.getUTCFullYear() + 1; return page(1080, 1920, CSS, `${fotoN("bengalas_ano_nuevo", "50% 40%")}${veloN(1050, "8,58,28")}${logo(240)}
+<div style="position:absolute;right:70px;top:240px;width:250px;background:#DEA503;border-radius:28px;text-align:center;color:#0E5A2C;padding:14px 0;box-shadow:0 16px 30px rgba(0,0,0,.35)">
+<div style="font-size:28px">${f > 1 ? "Faltan" : "Falta"}</div><div class="num" style="font-size:110px;line-height:1.05">${f}</div><div style="font-size:26px">${f === 1 ? "día" : "días"} para el ${y}</div></div>
+<div class="tit" style="top:860px;font-size:76px">Hoy enviamos hasta las <span class="mo">${cierre(x.d)}</span></div>
+${tasaN(x, CORR.CLVE, "CLVE", 1070)}${cta(1490)}${legal(x.hh)}`); };
+
+// posts de saludo (1080×1350, sin tasa): Navidad y Año Nuevo
+export const PNAV = () => page(1080, 1350, CSS, `${fotoN("familia_arbol", "50% 45%")}${veloN(760)}<img style="position:absolute;left:70px;top:60px;height:64px" src="assets/logos/tipo_blanco.png">
+${copos([[900, 80, 70, .8], [80, 380, 50, .6]])}
+<div class="tit" style="top:760px;font-size:96px">¡Feliz <span class="mo">Navidad!</span></div>
+<div style="position:absolute;left:70px;right:70px;top:890px;font-size:38px;line-height:1.4">Para los que celebran lejos y para los que esperan en casa. Gracias por confiarnos lo más importante: tu familia.</div>
+<div style="position:absolute;left:70px;top:1150px;font-size:32px;opacity:.9">— El equipo de Súper Envíos Today</div>`);
+export const PANO = (x) => { const y = (x?.d ?? new Date()).getUTCFullYear() + 1; return page(1080, 1350, CSS, `${fotoN("bengalas_ano_nuevo", "50% 40%")}${veloN(760, "8,58,28")}<img style="position:absolute;left:70px;top:60px;height:64px" src="assets/logos/tipo_blanco.png">
+<div class="tit" style="top:760px;font-size:96px">¡Feliz <span class="mo">${y}!</span></div>
+<div style="position:absolute;left:70px;right:70px;top:890px;font-size:38px;line-height:1.4">Que este año nuevo nos encuentre más cerca de los que queremos. Gracias por acompañarnos.</div>
+<div style="position:absolute;left:70px;top:1150px;font-size:32px;opacity:.9">— El equipo de Súper Envíos Today</div>`); };
+
+export const STORIES_NAVFOTO = { NHA1, NHA2, NHA3, NHB1, NHB2, NHB3, NFA1, NFA2, NFA3 };
+export const POSTS_SALUDO = { PNAV, PANO };
