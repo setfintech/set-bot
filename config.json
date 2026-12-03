@@ -213,6 +213,6 @@
     "desde": "2026-12-04",
     "hasta": "2026-12-31",
     "historias": true,
-    "posts": false
+    "posts": true
   }
 }
