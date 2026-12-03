@@ -35,7 +35,9 @@ const slots = cfg.dayOverrides?.[now.date]?.slots ?? (weekday === 0 ? [] : weekd
 const slot = slots.find((s) => s.hour === now.h);
 
 // 6 juegos fijos (lunes a sábado) que se repiten cada semana: cada día de la semana siempre usa su propio juego
-const juego = cfg.setsPorDia[String(weekday)];
+// semana del mes: 1–7 → 1, 8–14 → 2, 15–21 → 3, 22–28 → 4, 29–31 → como la 1. Semanas 2 y 4: juego N todos los días; 1 y 3: juegos reorganizados (sets.mjs → SEMANA13)
+const semanaMes = now.d >= 29 ? 1 : Math.ceil(now.d / 7);
+const juego = (cfg.semanasNuevas ?? []).includes(semanaMes) ? cfg.juegoSemanasNuevas : `${cfg.setsPorDia[String(weekday)]}13`;
 const variacion = 0;
 const n = 0;
 
@@ -81,7 +83,7 @@ async function main() {
   if (!listo(set)) { summary(`⚠️ El juego ${set} aún no está listo: uso el juego A para no dejar el día sin tasa.`); set = "A"; }
   // el feed depende del día: martes, jueves y sábado van con Venezuela + Colombia + Perú
   const tipoDia = [2, 4, 6].includes(weekday) ? "tres" : "uno";
-  const feedJuego = SETS[juego]?.feed && SETS[juego].feedTipo === tipoDia ? SETS[juego] : Object.values(SETS).find((z) => z.feed && z.feedTipo === tipoDia);
+  const feedJuego = SETS[juego]?.feed && (SETS[juego].feedTipo === tipoDia || juego === cfg.juegoSemanasNuevas) ? SETS[juego] : Object.values(SETS).find((z) => z.feed && z.feedTipo === tipoDia);
   const S0 = { ...SETS[set], feed: feedJuego.feed, feedTipo: feedJuego.feedTipo };
 
   const key = `${DRAFT ? "prueba_" : ""}${now.date}_${pad(slot.hour)}`;
