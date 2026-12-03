@@ -11,6 +11,7 @@ import { enviarImagenes } from "./telegram.mjs";
 import { rateTxt, fechaCorta } from "./disenos.mjs";
 import { renderPage, closeBrowser } from "./render.mjs";
 import { createPost, deletePost } from "./metricool.mjs";
+import { temporada } from "./navidad.mjs";
 
 const cfg = JSON.parse(fs.readFileSync("config.json", "utf8"));
 const args = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, v] = a.replace(/^--/, "").split("="); return [k, v ?? true]; }));
@@ -61,7 +62,8 @@ function prune() {
     if (m && Date.UTC(+m[1], +m[2] - 1, +m[3]) < limit) fs.unlinkSync(path.join("out", f));
   }
 }
-const feedCaption = (x, tipo) => [
+const feedCaption = (x, tipo, linea) => [
+  ...(linea ? [linea, ""] : []),
   `Tasa de hoy · ${fechaCorta(dia)} · ${x.hh} 💚`, "",
   `Chile → Venezuela: 1 CLP = ${rateTxt(x.Rs.CLVE)} Bs`,
   ...(x.T ? [`   Desde 250.000 CLP: ${rateTxt(x.T.t250)} Bs · Desde 500.000 CLP: ${rateTxt(x.T.t500)} Bs`] : []),
@@ -84,7 +86,14 @@ async function main() {
   // el feed depende del día: martes, jueves y sábado van con Venezuela + Colombia + Perú
   const tipoDia = [2, 4, 6].includes(weekday) ? "tres" : "uno";
   const feedJuego = SETS[juego]?.feed && (SETS[juego].feedTipo === tipoDia || juego === cfg.juegoSemanasNuevas) ? SETS[juego] : Object.values(SETS).find((z) => z.feed && z.feedTipo === tipoDia);
-  const S0 = { ...SETS[set], feed: feedJuego.feed, feedTipo: feedJuego.feedTipo };
+  const S0 = { ...SETS[set], stories: [...SETS[set].stories], feed: feedJuego.feed, feedTipo: feedJuego.feedTipo };
+  // temporada de Navidad / fin de año (config.json → navidad): 3 historias del día y el post de tasa
+  const nav = temporada(now.date, cfg.navidad);
+  if (nav) {
+    for (const [pos, fn] of Object.entries(nav.stories)) S0.stories[pos] = fn;
+    if (nav.feed) { S0.feed = nav.feed; S0.feedTipo = tipoDia; }
+    summary(`🎄 Temporada: ${nav.etiqueta}${nav.feed ? " · post de temporada" : ""}`);
+  }
 
   const key = `${DRAFT ? "prueba_" : ""}${now.date}_${pad(slot.hour)}`;
   const statePath = "state/published.json";
@@ -115,7 +124,7 @@ async function main() {
   if (slot.feed) {
     const file = `${key}_feed_${set}${variacion}.jpg`;
     await renderPage(S0.feed(x), { width: 1080, height: 1350, out: path.join("out", file) });
-    files.push({ kind: "POST", file, offset: 0, text: feedCaption(x, S0.feedTipo) });
+    files.push({ kind: "POST", file, offset: 0, text: feedCaption(x, S0.feedTipo, nav?.linea) });
   }
   summary(`🖼️ ${now.date} ${pad(now.h)}:00 · juego ${set} (${["dom", "lun", "mar", "mié", "jue", "vie", "sáb"][weekday]}) · ${files.map((f) => f.file).join(", ")} · CLVE ${Rs.CLVE} (${hh})`);
   if (DRY) return summary("Modo --dry: no publico.");

@@ -206,5 +206,13 @@
     2,
     4
   ],
-  "juegoSemanasNuevas": "N"
+  "juegoSemanasNuevas": "N",
+  "navidad": {
+    "_nota": "Temporada 03-12-2026: historias 0, 4 y 9 + post de tasa de temporada (src/navidad.mjs). posts: false = solo historias.",
+    "activa": true,
+    "desde": "2026-12-04",
+    "hasta": "2026-12-31",
+    "historias": true,
+    "posts": false
+  }
 }

@@ -184,10 +184,98 @@ ${copos([[900, 80, 70, .8], [80, 380, 50, .6]])}
 <div class="tit" style="top:760px;font-size:96px">¡Feliz <span class="mo">Navidad!</span></div>
 <div style="position:absolute;left:70px;right:70px;top:890px;font-size:38px;line-height:1.4">Para los que celebran lejos y para los que esperan en casa. Gracias por confiarnos lo más importante: tu familia.</div>
 <div style="position:absolute;left:70px;top:1150px;font-size:32px;opacity:.9">— El equipo de Súper Envíos Today</div>`);
-export const PANO = (x) => { const y = (x?.d ?? new Date()).getUTCFullYear() + 1; return page(1080, 1350, CSS, `${fotoN("bengalas_ano_nuevo", "50% 40%")}${veloN(760, "8,58,28")}<img style="position:absolute;left:70px;top:60px;height:64px" src="assets/logos/tipo_blanco.png">
-<div class="tit" style="top:760px;font-size:96px">¡Feliz <span class="mo">${y}!</span></div>
-<div style="position:absolute;left:70px;right:70px;top:890px;font-size:38px;line-height:1.4">Que este año nuevo nos encuentre más cerca de los que queremos. Gracias por acompañarnos.</div>
+export const PANO = (x) => { const y = (x?.d ?? new Date()).getUTCFullYear() + 1; return page(1080, 1350, CSS, `${fotoN("abrazo_fuegos", "50% 30%")}${veloN(760, "8,58,28")}<img style="position:absolute;left:70px;top:60px;height:64px" src="assets/logos/tipo_blanco.png">
+<div class="tit" style="top:740px;font-size:96px">¡Feliz <span class="mo">${y}!</span></div>
+<div style="position:absolute;left:70px;right:70px;top:870px;font-size:36px;line-height:1.4">Gracias por cada envío de este año: detrás de cada uno había una familia. Al que viene lo esperamos con ganas, y que nos encuentre más cerca de los que queremos.</div>
 <div style="position:absolute;left:70px;top:1150px;font-size:32px;opacity:.9">— El equipo de Súper Envíos Today</div>`); };
 
 export const STORIES_NAVFOTO = { NHA1, NHA2, NHA3, NHB1, NHB2, NHB3, NFA1, NFA2, NFA3 };
 export const POSTS_SALUDO = { PNAV, PANO };
+
+// ───────── Fin de año con íconos (NVY*) y posts diarios de temporada (03-12-2026) ─────────
+// Pedido de Francisco: historias mezcladas (un día 2 de fotos + 1 de íconos, al otro 2 de íconos + 1 de fotos) y TODOS los posts
+// diarios de tasa con aire de Navidad desde el viernes 4; desde el 26, fin de año (gracias por el año que se va + ganas del que viene).
+const confeti = (n = 40, seed = 7, h = 1920) => { let s = seed, o = ""; const r = () => ((s = (s * 9301 + 49297) % 233280) / 233280); const cols = ["#DEA503", "#FCE27A", "#fff", "#E0302B", "#56CBFF"];
+  for (let i = 0; i < n; i++) { const x = r() * 1080, y = r() * h, w = 10 + r() * 14, c = cols[i % 5]; o += `<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${w * 0.45}px;background:${c};border-radius:3px;transform:rotate(${r() * 180}deg);opacity:${0.55 + r() * 0.4}"></div>`; } return o; };
+const copa = (rot, dx) => `<g transform="translate(${dx} 0) rotate(${rot} 100 190)"><path d="M70 20 h60 l-8 80 a22 22 0 0 1 -44 0z" fill="#FCE27A" stroke="#fff" stroke-width="6"/><path d="M76 45 h48" stroke="#fff" stroke-width="4" opacity=".7"/><rect x="96" y="118" width="8" height="70" fill="#fff"/><rect x="72" y="184" width="56" height="10" rx="5" fill="#fff"/>
+<circle cx="88" cy="70" r="5" fill="#fff" opacity=".8"/><circle cx="108" cy="58" r="4" fill="#fff" opacity=".8"/><circle cx="100" cy="86" r="3" fill="#fff" opacity=".8"/></g>`;
+const copas = (x, y, w) => `<svg style="position:absolute;left:${x}px;top:${y}px" width="${w}" height="${w * 0.8}" viewBox="0 0 300 240">${copa(-14, 30)}${copa(14, 70)}
+<g stroke="#FCE27A" stroke-width="6" stroke-linecap="round"><line x1="150" y1="0" x2="150" y2="22"/><line x1="118" y1="8" x2="128" y2="28"/><line x1="182" y1="8" x2="172" y2="28"/></g></svg>`;
+const anoN = (d) => d.getUTCFullYear(), proxAno = (d) => d.getUTCFullYear() + 1;
+
+// NVY1 · mañana (Chile → Venezuela): brindis de gracias
+export const NVY1 = (x) => { const c = CORR.CLVE, r = x.R.CLVE; return page(1080, 1920, CSS, `<div class="noche"></div>${confeti(46, 11)}${logo(250)}
+<div class="tit" style="top:360px;text-align:center">Gracias por este <span class="mo">año juntos</span></div>
+${copas(240, 600, 600)}
+<div class="card" style="top:1120px;text-align:center"><div style="display:flex;justify-content:center">${chip(x, c)}</div>
+<div class="num" style="font-size:110px;color:#00913E;line-height:1.1;margin-top:10px">${rateTxt(x.Rs.CLVE)} <span style="font-size:44px">Bs</span></div>
+<div style="font-size:32px">${amtA(c, 100000)} → <b style="color:#0E5A2C">${recv(c, r, 100000)}</b></div></div>
+${cta(1470)}${legal(x.hh)}`); };
+
+// NVY2 · mediodía (Chile → Colombia): la hoja del calendario que cambia de año
+export const NVY2 = (x) => { const c = CORR.CLCO, r = x.R.CLCO, y = proxAno(x.d); return page(1080, 1920, CSS, `<div style="position:absolute;inset:0;background:#FFF9EC"></div>${confeti(30, 5)}
+${logo(240, "verde")}<div style="position:absolute;right:70px;top:240px">${chip(x, c)}</div>
+<div class="tit" style="top:360px;color:#0E5A2C;text-shadow:none">Un ${y} más cerca <span style="color:#E0302B">de Colombia</span></div>
+<div style="position:absolute;left:470px;top:600px;width:380px;height:440px;background:#fff;border-radius:30px;box-shadow:0 24px 50px rgba(0,40,10,.2);transform:rotate(8deg);overflow:hidden;text-align:center;color:#0E5A2C">
+<div style="background:#00913E;color:#fff;font-size:40px;padding:20px 0">Enero ${y}</div><div class="num" style="font-size:220px;line-height:1.3">1</div></div>
+<div style="position:absolute;left:200px;top:620px;width:380px;height:440px;background:#fff;border-radius:30px;box-shadow:0 24px 50px rgba(0,40,10,.25);transform:rotate(-6deg);overflow:hidden;text-align:center;color:#0E5A2C">
+<div style="background:#E0302B;color:#fff;font-size:40px;padding:20px 0">Diciembre ${anoN(x.d)}</div><div class="num" style="font-size:220px;line-height:1.3">31</div></div>
+<div class="card" style="top:1150px;background:#0E5A2C;color:#fff;text-align:center"><div style="font-size:30px;opacity:.85">1 CLP =</div>
+<div class="num" style="font-size:96px;color:#FCE27A">${rateTxt(x.Rs.CLCO)} <span style="font-size:40px">COP</span></div>
+<div style="font-size:32px">${amtA(c, 100000)} → <b class="mo">${recv(c, r, 100000)}</b></div></div>
+${cta(1490)}${legal(x.hh, "#5c6a60")}`); };
+
+// NVY3 · cierre (Chile → Venezuela): cuenta regresiva al año nuevo + hora de cierre
+export const NVY3 = (x) => { const c = CORR.CLVE, r = x.R.CLVE, f = faltanAno(x.d), y = proxAno(x.d); return page(1080, 1920, CSS, `<div class="noche"></div>${confeti(46, 23)}${logo(250)}
+<div style="position:absolute;left:290px;top:380px;width:500px;height:520px;background:#DEA503;border-radius:40px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.4);text-align:center;color:#0E5A2C">
+<div style="background:#0E5A2C;color:#FCE27A;font-size:40px;padding:22px 0">${f > 1 ? "Faltan" : "Falta"}</div>
+<div class="num" style="font-size:250px;line-height:1.1;margin-top:10px">${f}</div><div style="font-size:44px">${f === 1 ? "día" : "días"} para el ${y}</div></div>
+<div class="tit" style="top:980px;font-size:72px;text-align:center">Hoy enviamos hasta las <span class="mo">${cierre(x.d)}</span></div>
+<div class="card" style="top:1180px;display:flex;justify-content:space-between;align-items:center"><div>${chip(x, c)}<div style="font-size:30px;color:#5c6a60;margin-top:10px">${amtA(c, 100000)} → <b style="color:#0E5A2C">${recv(c, r, 100000)}</b></div></div><div class="num" style="font-size:80px;color:#00913E">${rateTxt(x.Rs.CLVE)}</div></div>
+${cta(1450)}${legal(x.hh)}`); };
+
+// ── posts diarios de temporada (1080×1350). El título y la foto salen del calendario (navidad.mjs) ──
+// PFU foto + Chile → Venezuela · PFT foto + 3 corredores · IFU íconos + Chile → Venezuela · IFT íconos + 3 corredores · IYT fin de año, íconos + 3 corredores
+const filas3 = (x, borde = "#EEF3EC", pad = 22, big = false) => ["CLVE", "CLCO", "CLPE"].map((k) => { const c = CORR[k]; return `<div style="display:flex;align-items:center;justify-content:space-between;border-top:3px ${borde === "#EEF3EC" ? "solid" : "dashed"} ${borde};padding:${pad}px 0"><div style="display:flex;align-items:center;gap:14px;font-size:${big ? 40 : 36}px">${sqFlag(c.a, big ? 66 : 56)}→${sqFlag(c.b, big ? 66 : 56)} ${c.bn}</div><div style="text-align:right"><div class="num" style="font-size:${big ? 72 : 60}px;color:#00913E">${rateTxt(x.Rs[k])} <span style="font-size:28px">${c.ub}</span></div><div style="font-size:${big ? 27 : 24}px;color:#5c6a60">${fmt(100000)} CLP → ${recv(c, x.R[k], 100000)}</div></div></div>`; }).join("");
+const logoF = (col = "blanco") => `<img style="position:absolute;left:70px;top:60px;height:60px" src="assets/logos/tipo_${col}.png">`;
+const legalF = (x, col = "rgba(255,255,255,.8)") => legal(x.hh, col, 34);
+
+export const PFU = (x, p) => { const c = CORR.CLVE, r = x.R.CLVE; return page(1080, 1350, CSS, `${fotoN(p.foto, p.pos || "50% 35%")}${veloN(760, p.ano ? "8,58,28" : undefined)}${logoF()}
+<div style="position:absolute;left:70px;right:70px;bottom:150px;display:flex;flex-direction:column;gap:26px">
+<div class="tit" style="position:static;font-size:${p.fs ?? 72}px">${p.tit}</div>
+<div>${chip(x, c)}<div class="num" style="font-size:136px;line-height:1;letter-spacing:-3px;margin-top:16px">${rateTxt(x.Rs.CLVE)}<span style="font-size:54px"> Bs</span></div>
+<div style="font-size:36px;margin-top:12px">Con <b class="mo">${amtA(c, 100000)}</b> reciben <b class="mo">${recv(c, r, 100000)}</b></div></div></div>
+${legalF(x)}`); };
+
+export const PFT = (x, p) => page(1080, 1350, CSS, `${fotoN(p.foto, p.pos || "50% 30%", "bottom:auto;height:760px")}${veloN(800, p.ano ? "8,58,28" : undefined)}${logoF()}
+<div class="tit" style="top:${p.top ?? 440}px;font-size:${p.fs ?? 70}px">${p.tit}</div>
+<div class="card" style="top:${(p.top ?? 440) + 190}px;padding:6px 40px">${filas3(x).replace("border-top:3px solid #EEF3EC", "border-top:0")}</div>
+<div style="position:absolute;left:0;right:0;top:${(p.top ?? 440) + 680}px;text-align:center;font-size:28px">Tasa de las ${x.hh} · por cada 1 CLP</div>
+${legalF(x)}`);
+
+export const IFU = (x, p) => { const c = CORR.CLVE, r = x.R.CLVE, f = faltan(x.d); return page(1080, 1350, CSS, `<div class="noche"></div>${luces(80)}
+${copos([[940, 150, 50], [80, 1050, 40, .5]])}<img style="position:absolute;left:70px;top:150px;height:60px" src="assets/logos/tipo_blanco.png">
+<div class="tit" style="top:240px;font-size:${p.fs ?? 78}px;right:${f > 0 ? 330 : 70}px">${p.tit}</div>
+${f > 0 ? `<div style="position:absolute;right:70px;top:230px;width:220px;background:#fff;border-radius:24px;overflow:hidden;text-align:center;color:#0E5A2C;box-shadow:0 14px 28px rgba(0,0,0,.35)"><div style="background:#E0302B;color:#fff;font-size:24px;padding:8px 0">${f === 1 ? "Falta" : "Faltan"}</div><div class="num" style="font-size:90px;line-height:1.1">${f}</div><div style="font-size:22px;padding-bottom:10px">${f === 1 ? "día" : "días"} para Navidad</div></div>` : ""}
+${arbol(740, 520, 250)}
+<div style="position:absolute;left:70px;top:500px">${chip(x, c)}<div class="num" style="font-size:150px;line-height:1.05;margin-top:16px">${rateTxt(x.Rs.CLVE)}</div><div style="font-size:36px">bolívares por cada 1 CLP</div></div>
+${tabla(c, r, "top:870px;right:70px;padding:6px 40px", [50000, 100000])}
+${legalF(x)}`); };
+
+export const IFT = (x, p) => page(1080, 1350, CSS, `<div style="position:absolute;inset:0;background:#E0302B"></div>
+${copos([[60, 120, 60, .5], [960, 140, 56, .5], [100, 1180, 50, .4], [940, 1150, 70, .4]])}
+<div style="position:absolute;left:70px;right:70px;top:110px;bottom:150px;background:#FFF9EC;border-radius:36px;box-shadow:0 30px 60px rgba(0,0,0,.3);color:#0E5A2C;padding:46px 50px">
+<img src="assets/logos/tipo_verde.png" style="height:56px"><div style="font-size:${p.fs ?? 70}px;line-height:1.05;margin:24px 0 8px">${p.tit.replace(/class="mo"/g, 'style="color:#E0302B"')}</div>
+<div style="font-size:28px;color:#5c6a60;margin-bottom:18px">Tasa de las ${x.hh} · por cada 1 CLP</div>
+${filas3(x, "#E0302B", 34, true)}<div style="position:absolute;left:50px;right:50px;bottom:40px;display:flex;justify-content:space-between;align-items:center;font-size:26px;color:#5c6a60"><span class="pill" style="font-size:30px">Envía en superenvios.app</span><span>De 15 minutos a 2 horas</span></div></div>
+${gorro(820, 40, 200, 16)}${legalF(x, "#fff")}`);
+
+export const IYT = (x, p) => page(1080, 1350, CSS, `<div class="noche"></div>${confeti(40, 31, 1350)}
+<div style="position:absolute;left:70px;right:70px;top:110px;bottom:150px;background:#FFF9EC;border-radius:36px;box-shadow:0 30px 60px rgba(0,0,0,.35);color:#0E5A2C;padding:46px 50px">
+<img src="assets/logos/tipo_verde.png" style="height:56px"><div style="font-size:${p.fs ?? 70}px;line-height:1.05;margin:24px 0 8px;max-width:700px">${p.tit.replace(/class="mo"/g, 'style="color:#B8860B"')}</div>
+<div style="font-size:28px;color:#5c6a60;margin-bottom:18px">Tasa de las ${x.hh} · por cada 1 CLP</div>
+${filas3(x, "#DEA503", 34, true)}<div style="position:absolute;left:50px;right:50px;bottom:40px;display:flex;justify-content:space-between;align-items:center;font-size:26px;color:#5c6a60"><span class="pill" style="font-size:30px">Envía en superenvios.app</span><span>De 15 minutos a 2 horas</span></div></div>
+${copas(760, 60, 260)}${legalF(x, "#fff")}`);
+
+export const FEEDS_TEMPORADA = { PFU, PFT, IFU, IFT, IYT };
+export const STORIES_NAVANO = { NVY1, NVY2, NVY3 };
