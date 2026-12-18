@@ -84,11 +84,25 @@ async function main() {
   let set = juego;
   if (!listo(set)) { summary(`⚠️ El juego ${set} aún no está listo: uso el juego A para no dejar el día sin tasa.`); set = "A"; }
   // el feed depende del día: martes, jueves y sábado van con Venezuela + Colombia + Perú
-  const tipoDia = [2, 4, 6].includes(weekday) ? "tres" : "uno";
+  // tasas: si Chile → Venezuela está vieja no se publica nada; si otro corredor está viejo (p. ej. Perú, 14-12-2026),
+  // se omiten solo las piezas de ese corredor y el post del día va solo con Chile → Venezuela.
+  const all = await getAll();
+  const viejas = new Set();
+  if (!forced || process.env.CHECK_AGE) for (const r of Object.values(all)) { // CHECK_AGE=1: probar el filtro con fecha forzada
+    const [d, t] = r.fecha.split(" "); const [Y, M, D] = d.split("-").map(Number); const [h, mi] = t.split(":").map(Number);
+    const age = ((forced ? nowLocal().ms : now.ms) - Date.UTC(Y, M - 1, D, h, mi)) / 60000;
+    if (age > cfg.maxRateAgeMinutes) {
+      if (r.key === "CLVE") throw new Error(`La tasa ${r.key} tiene ${Math.round(age)} min de antigüedad. No publico una tasa vieja.`);
+      viejas.add(r.key);
+    }
+  }
+  if (viejas.size) summary(`⚠️ Tasas viejas en la API: ${[...viejas].join(", ")}. Omito sus historias (y la de todos los flujos) y el post va solo con Chile → Venezuela.`);
+  const omitir = (c) => viejas.has(c) || (c === "TODOS" && viejas.size > 0);
+  const tipoDia = [2, 4, 6].includes(weekday) && !viejas.has("CLPE") && !viejas.has("CLCO") ? "tres" : "uno";
   const feedJuego = SETS[juego]?.feed && (SETS[juego].feedTipo === tipoDia || juego === cfg.juegoSemanasNuevas) ? SETS[juego] : Object.values(SETS).find((z) => z.feed && z.feedTipo === tipoDia);
   const S0 = { ...SETS[set], stories: [...SETS[set].stories], feed: feedJuego.feed, feedTipo: feedJuego.feedTipo };
   // temporada de Navidad / fin de año (config.json → navidad): 3 historias del día y el post de tasa
-  const nav = temporada(now.date, cfg.navidad);
+  const nav = temporada(now.date, cfg.navidad, { uno: tipoDia === "uno" });
   if (nav) {
     for (const [pos, fn] of Object.entries(nav.stories)) S0.stories[pos] = fn;
     if (nav.feed) { S0.feed = nav.feed; S0.feedTipo = tipoDia; }
@@ -100,12 +114,6 @@ async function main() {
   const state = fs.existsSync(statePath) ? JSON.parse(fs.readFileSync(statePath, "utf8")) : {};
   if (state[key] && !DRY && !DRAFT) return console.log("Ya publicado:", key);
 
-  const all = await getAll();
-  if (!forced) for (const r of Object.values(all)) {
-    const [d, t] = r.fecha.split(" "); const [Y, M, D] = d.split("-").map(Number); const [h, mi] = t.split(":").map(Number);
-    const age = (now.ms - Date.UTC(Y, M - 1, D, h, mi)) / 60000;
-    if (age > cfg.maxRateAgeMinutes) throw new Error(`La tasa ${r.key} tiene ${Math.round(age)} min de antigüedad. No publico una tasa vieja.`);
-  }
   const R = Object.fromEntries(Object.entries(all).map(([k, v]) => [k, v.rate]));
   const Rs = Object.fromEntries(Object.entries(all).map(([k, v]) => [k, v.raw]));
   const hh = all.CLVE.hh;
@@ -116,7 +124,7 @@ async function main() {
 
   const files = [];
   fs.mkdirSync("out", { recursive: true });
-  for (const [i, pos] of slot.pos.entries()) {
+  for (const [i, pos] of slot.pos.filter((p) => !omitir(CORRIDOR_ORDER[p])).entries()) {
     const file = `${key}_${pos}_${CORRIDOR_ORDER[pos]}_${set}${variacion}_story.jpg`;
     await renderPage(S0.stories[pos](x), { width: 1080, height: 1920, out: path.join("out", file) });
     files.push({ kind: "STORY", file, offset: i * 30, corredor: CORRIDOR_ORDER[pos] });
@@ -125,6 +133,11 @@ async function main() {
     const file = `${key}_feed_${set}${variacion}.jpg`;
     await renderPage(S0.feed(x), { width: 1080, height: 1350, out: path.join("out", file) });
     files.push({ kind: "POST", file, offset: 0, text: feedCaption(x, S0.feedTipo, nav?.linea) });
+  }
+  if (!files.length) {
+    summary(`⏭️ ${now.date} ${pad(now.h)}:00: nada que publicar (solo había piezas de corredores con tasa vieja).`);
+    if (!DRY && !DRAFT) { state[key] = { omitido: [...viejas], at: new Date().toISOString() }; fs.mkdirSync("state", { recursive: true }); fs.writeFileSync(statePath, JSON.stringify(state, null, 2)); gitPush(`estado ${key}`); }
+    return;
   }
   summary(`🖼️ ${now.date} ${pad(now.h)}:00 · juego ${set} (${["dom", "lun", "mar", "mié", "jue", "vie", "sáb"][weekday]}) · ${files.map((f) => f.file).join(", ")} · CLVE ${Rs.CLVE} (${hh})`);
   if (DRY) return summary("Modo --dry: no publico.");

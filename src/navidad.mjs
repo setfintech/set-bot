@@ -39,7 +39,7 @@ const DIA = 86400000;
 const utc = (s) => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); };
 
 // devuelve lo que cambia ese día (o null si no es temporada / está desactivado)
-export function temporada(date, cfg) {
+export function temporada(date, cfg, opts = {}) {
   if (!cfg?.activa || date < cfg.desde || date > cfg.hasta) return null;
   // índice de días con publicación (sin domingos ni el 25), para que la alternancia no se repita tras un día cerrado
   let idx = -1;
@@ -57,7 +57,7 @@ export function temporada(date, cfg) {
   if (cal) {
     const [tipo, foto, tit, cap] = cal;
     const wd = new Date(utc(date)).getUTCDay();
-    const tres = [2, 4, 6].includes(wd);
+    const tres = [2, 4, 6].includes(wd) && !opts.uno; // opts.uno: la tasa de Perú está vieja → post solo Chile → Venezuela
     const p = { foto, tit, ano: fin };
     const T = tipo === "foto" ? (tres ? N.PFT : N.PFU) : fin ? (tres ? N.IYT : N.PFU) : tres ? N.IFT : N.IFU;
     feed = (x) => T(x, p);
