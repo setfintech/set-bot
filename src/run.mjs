@@ -62,9 +62,13 @@ function prune() {
     if (m && Date.UTC(+m[1], +m[2] - 1, +m[3]) < limit) fs.unlinkSync(path.join("out", f));
   }
 }
+// horario de fiestas (pedido de Francisco, 21-12-2026): línea en el post de tasa del 21-dic al 2-ene
+const fiestas = (d) => d >= "2026-12-21" && d <= "2026-12-26" ? "🗓️ Horario de Navidad: jue 24 hasta las 18:00 · vie 25 cerrado · sáb 26 de 9:00 a 15:30"
+  : d >= "2026-12-28" && d <= "2027-01-02" ? "🗓️ Horario de Año Nuevo: jue 31 hasta las 18:00 · vie 1 cerrado · sáb 2 de 9:00 a 15:30" : null;
 const feedCaption = (x, tipo, linea) => [
   ...(linea ? [linea, ""] : []),
   `Tasa de hoy · ${fechaCorta(dia)} · ${x.hh} 💚`, "",
+  ...(fiestas(now.date) ? [fiestas(now.date), ""] : []),
   `Chile → Venezuela: 1 CLP = ${rateTxt(x.Rs.CLVE)} Bs`,
   ...(x.T ? [`   Desde 250.000 CLP: ${rateTxt(x.T.t250)} Bs · Desde 500.000 CLP: ${rateTxt(x.T.t500)} Bs`] : []),
   ...(tipo === "tres" ? [`Chile → Colombia: 1 CLP = ${rateTxt(x.Rs.CLCO)} COP`, `Chile → Perú: 1 CLP = ${rateTxt(x.Rs.CLPE)} PEN`] : []), "",
