@@ -11,8 +11,11 @@ const MES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct
 const DIA = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
 export const fechaCorta = (d) => `${d.getUTCDate()} ${MES[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 export const diaNombre = (d) => DIA[d.getUTCDay()];
-export const horario = (d) => (d.getUTCDay() === 6 ? "9 am a 3:30 pm" : "9 am a 6:45 pm");
-export const cierre = (d) => (d.getUTCDay() === 6 ? "15:30" : "18:45");
+// cierre anticipado (pedido de Francisco, 21-12-2026): 24 y 31 de diciembre hasta las 18:00
+const CIERRE_ESPECIAL = { "12-24": ["9 am a 6 pm", "18:00"], "12-31": ["9 am a 6 pm", "18:00"] };
+const esp = (d) => CIERRE_ESPECIAL[d.toISOString().slice(5, 10)];
+export const horario = (d) => esp(d)?.[0] ?? (d.getUTCDay() === 6 ? "9 am a 3:30 pm" : "9 am a 6:45 pm");
+export const cierre = (d) => esp(d)?.[1] ?? (d.getUTCDay() === 6 ? "15:30" : "18:45");
 
 // ---------- corredores ----------
 export const CORR = {

@@ -279,3 +279,4 @@ ${copas(760, 60, 260)}${legalF(x, "#fff")}`);
 
 export const FEEDS_TEMPORADA = { PFU, PFT, IFU, IFT, IYT };
 export const STORIES_NAVANO = { NVY1, NVY2, NVY3 };
+export { luces, copos, confeti, copas, arbol, regalo, CSS as CSS_NAV };

@@ -26,13 +26,13 @@ export const CALENDARIO = {
   "2026-12-21": ["icono", null, `Semana de ${mo("Navidad")}`, "Llegó la semana de Navidad 🎄"],
   "2026-12-22": ["foto", "cena_nochebuena", `Para la cena de ${mo("Nochebuena")}`, "Para que en la cena de Nochebuena no falte nada 🎄"],
   "2026-12-23": ["foto", "celular_arbol", `Mañana es ${mo("Nochebuena")}`, "Mañana es Nochebuena 🎄"],
-  "2026-12-24": ["icono", null, `¡Hoy es ${mo("Nochebuena")}!`, "¡Hoy es Nochebuena! Hoy atendemos hasta las 18:45 🎄"],
+  "2026-12-24": ["icono", null, `¡Hoy es ${mo("Nochebuena")}!`, "¡Hoy es Nochebuena! Hoy atendemos hasta las 18:00 y mañana 25 estamos cerrados 🎄"],
   // fin de año: gracias por el año que se va + ganas del que viene
   "2026-12-26": ["icono", null, `Gracias por ${mo("este 2026")}`, "Gracias por acompañarnos este 2026 💚"],
   "2026-12-28": ["foto", "brindis", `Gracias por este año, ${mo("y por lo que viene")}`, "Cada envío de este año tuvo detrás a una familia. Gracias por confiar en nosotros 💚"],
   "2026-12-29": ["icono", null, `2027, ${mo("te esperamos con ganas")}`, "Al 2027 lo esperamos con ganas ✨"],
   "2026-12-30": ["foto", "fuegos_artificiales", `Despedimos el año, ${mo("recibimos uno nuevo")}`, "Despedimos el año y recibimos uno nuevo, más cerca de los que queremos ✨"],
-  "2026-12-31": ["icono", null, `Último día ${mo("del 2026")}`, "Último día del año: hoy atendemos hasta las 18:45. ¡Feliz 2027! ✨"],
+  "2026-12-31": ["icono", null, `Último día ${mo("del 2026")}`, "Último día del año: hoy atendemos hasta las 18:00 y mañana 1 de enero estamos cerrados. ¡Feliz 2027! ✨"],
 };
 
 const DIA = 86400000;
