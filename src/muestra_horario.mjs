@@ -13,7 +13,7 @@ export const PLAN = {
   "2026-12-29": [HCAL, { foto: "familia_pijamas", pos: "center 55%", tema: "ano", kick: "Faltan 2 días", tit: "El 31 cerramos a las 18:00", sub: "Y el 1 de enero descansamos." }],
   "2026-12-30": [HCAL, { foto: "mama_hija_arbol", pos: "center 30%", tema: "ano", kick: "Mañana es 31", tit: "Último día para enviar este año", sub: "Mañana jueves atendemos hasta las 18:00." }],
   "2026-12-31": [HHOY, { foto: "brindis", pos: "center 30%", tema: "ano", fecha: "jueves 31", manana: "viernes 1", vuelve: "sábado 2", motivo: "Año Nuevo" }],
-  "2027-01-01": [HCER, { foto: "abrazo_fuegos", pos: "center 25%", tema: "ano", saludo: "¡Feliz 2027!", vuelve: "mañana sábado 2" }],
+  "2027-01-01": [HCER, { foto: "reunidos_arbol", pos: "center 40%", tema: "ano", saludo: "¡Feliz 2027!", vuelve: "mañana sábado 2" }],
   "2027-01-02": [HVOL, { foto: "bengalas_ano_nuevo", pos: "center 45%", tema: "ano", tit: "¡Volvimos!", sub: "Primer día de envíos del 2027. Ya estamos atendiendo." }],
 };
 if (import.meta.url.endsWith(process.argv[1].replace(/\\/g, "/").split("/").pop())) {
