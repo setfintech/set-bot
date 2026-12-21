@@ -31,60 +31,64 @@ const CSS = `${CSS_NAV}
 .tag{font-size:34px;font-weight:800;padding:10px 22px;border-radius:16px;white-space:nowrap}
 .pie{font-size:25px;line-height:1.4;opacity:.85;text-align:center}
 .pill2{align-self:center;background:#fff;color:#0E5A2C;border-radius:999px;padding:16px 40px;font-size:32px;font-weight:800;box-shadow:0 10px 24px rgba(0,30,10,.3)}
+.cp .d{padding:16px 0}.cp .d .n{font-size:30px}.cp .tag{font-size:30px;padding:8px 18px}
 .big{font-family:Comfortaa;font-weight:700;font-size:250px;line-height:1;letter-spacing:-6px;color:#FCE27A;text-shadow:0 10px 30px rgba(0,0,0,.35)}`;
 
 const fila = (r) => `<div class="d"><div class="dot" style="background:${COL[r.tipo]}"></div>
 <div class="n">${r.dia}<small>${r.nota}</small></div><div class="tag" style="color:${COL[r.tipo]};background:${COL[r.tipo]}1A">${r.hora}</div></div>`;
 const calendario = (rows) => `<div class="cal">${rows.map(fila).join("")}</div>`;
 const st = (h) => h > 1400;
-const fondo = (tema, h) => tema === "ano"
-  ? `<div class="noche"></div>${confeti(st(h) ? 26 : 18, 13, h)}`
-  : `<div class="noche"></div>${luces(st(h) ? 150 : -10)}${copos([[900, st(h) ? 300 : 120, 56, .5], [60, h - (st(h) ? 330 : 120), 50, .45]])}`;
-const logoH = (h, col = "blanco") => `<img style="position:absolute;left:70px;top:${st(h) ? 250 : 80}px;height:64px" src="assets/logos/tipo_${col}.png">`;
-// columna centrada en la zona útil (historias: entre y≈340 y y≈1650; posts: bajo el logo)
-const marco = (h, gap, inner, extra = "") => `<div class="wrap" style="top:${st(h) ? 340 : 170}px;bottom:${st(h) ? 270 : 60}px;justify-content:center;gap:${gap}px;${extra}">${inner}</div>`;
-const caja = (w, hh, svg) => `<div style="position:relative;width:${w}px;height:${hh}px;align-self:center">${svg}</div>`;
+// foto de personas arriba, fundida hacia el color de fondo (c = "r,g,b"); fh = alto visible de la foto
+const BASE = { verde: "14,90,44", rojo: "200,38,34", crema: "255,249,236" };
+const foto = (f, pos, h, c, fh) => `<div style="position:absolute;inset:0;background:rgb(${c})"></div>
+<div style="position:absolute;left:0;right:0;top:0;height:${fh}px;background:url(assets/fotos/navidad/${f}.jpg) ${pos}/cover no-repeat"></div>
+<div style="position:absolute;left:0;right:0;top:0;height:260px;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0))"></div>
+<div style="position:absolute;left:0;right:0;top:${Math.round(fh * .42)}px;height:${Math.round(fh * .58) + 2}px;background:linear-gradient(180deg,rgba(${c},0) 0%,rgba(${c},.55) 40%,rgba(${c},.93) 78%,rgb(${c}) 100%)"></div>`;
+const deco = (tema, h) => tema === "ano" ? confeti(st(h) ? 22 : 14, 13, h) : copos([[900, st(h) ? 300 : 130, 50, .55], [60, h - (st(h) ? 330 : 110), 44, .4]]);
+const logoH = (h, col = "blanco") => `<img style="position:absolute;left:70px;top:${st(h) ? 250 : 70}px;height:64px" src="assets/logos/tipo_${col}.png">`;
+// columna anclada abajo (historias: hasta y≈1650; posts: hasta 60 px del borde)
+const marco = (h, gap, inner, extra = "") => `<div class="wrap" style="bottom:${st(h) ? 270 : 56}px;gap:${gap}px;${extra}">${inner}</div>`;
 const pieTxt = "Lo que llegue después del cierre se procesa el siguiente día hábil.";
 const cta = (t = "Envía con tiempo en superenvios.app") => `<div class="pill2">${t}</div>`;
+const sh = "text-shadow:0 3px 14px rgba(0,0,0,.45)";
 
-// HCAL · calendario de los 3 días (p = { h, tema: "nav"|"ano", kick, tit, sub })
+// HCAL · calendario de los 3 días (p = { h, tema, kick, tit, sub, foto, pos })
 export const HCAL = (p) => { const rows = p.tema === "ano" ? DIAS_ANO : DIAS_NAV, h = p.h, s = st(h);
-  return page(1080, h, CSS, `${fondo(p.tema, h)}${logoH(h)}${marco(h, s ? 38 : 24, `
+  return page(1080, h, CSS, `${foto(p.foto, p.pos || "center", h, BASE.verde, s ? 1060 : 640)}${deco(p.tema, h)}${logoH(h)}${marco(h, s ? 30 : 18, `
 <div class="kick">${p.kick}</div>
-<div class="h1" style="font-size:${s ? 100 : 80}px">${p.tit}</div>
-${p.sub ? `<div class="sub" style="font-size:${s ? 38 : 32}px">${p.sub}</div>` : ""}
-${calendario(rows)}
-<div class="pie">${pieTxt}</div>${cta()}`)}`); };
+<div class="h1" style="font-size:${s ? 96 : 70}px">${p.tit}</div>
+${p.sub ? `<div class="sub" style="font-size:${s ? 36 : 30}px;${sh}">${p.sub}</div>` : ""}
+<div class="cal${s ? "" : " cp"}">${rows.map(fila).join("")}</div>
+<div class="pie" style="font-size:${s ? 25 : 22}px">${pieTxt}</div>${cta()}`)}`); };
 
-// HHOY · el mismo día del cierre anticipado (p = { h, tema, fecha: "jueves 24", manana: "viernes 25", vuelve: "sábado 26", motivo })
+// HHOY · el mismo día del cierre anticipado (p = { h, tema, fecha, manana, vuelve, motivo, foto, pos })
 export const HHOY = (p) => { const h = p.h, s = st(h);
-  return page(1080, h, CSS, `<div style="position:absolute;inset:0;background:radial-gradient(1000px 900px at 50% 30%,#ef4a43 0%,#E0302B 50%,#a91d19 100%)"></div>
-${p.tema === "ano" ? confeti(s ? 26 : 18, 21, h) : copos([[880, s ? 300 : 120, 70, .5], [70, s ? 1560 : 1220, 56, .4]])}${logoH(h)}
-${marco(h, s ? 30 : 16, `
-<div class="sub" style="font-size:${s ? 46 : 40}px;font-weight:700">Hoy ${p.fecha} cerramos a las</div>
-<div class="big" style="font-size:${s ? 290 : 220}px">18:00</div>
-<div class="sub" style="font-size:${s ? 40 : 34}px">Si necesitas enviar, <b>hazlo antes</b></div>
-<div class="cal" style="align-self:stretch;text-align:left;margin-top:${s ? 20 : 8}px">
+  return page(1080, h, CSS, `${foto(p.foto, p.pos || "center", h, BASE.rojo, s ? 1000 : 600)}${deco(p.tema, h)}${logoH(h)}
+${marco(h, s ? 24 : 12, `
+<div class="sub" style="font-size:${s ? 46 : 38}px;font-weight:700;${sh}">Hoy ${p.fecha} cerramos a las</div>
+<div class="big" style="font-size:${s ? 280 : 190}px">18:00</div>
+<div class="sub" style="font-size:${s ? 40 : 32}px">Si necesitas enviar, <b>hazlo antes</b></div>
+<div class="cal${s ? "" : " cp"}" style="align-self:stretch;text-align:left;margin-top:${s ? 16 : 6}px">
 <div class="d"><div class="dot" style="background:#E0302B"></div><div class="n">Mañana ${p.manana}<small>${p.motivo}</small></div><div class="tag" style="color:#E0302B;background:#E0302B1A">Cerrado</div></div>
 <div class="d"><div class="dot" style="background:#00913E"></div><div class="n">Volvemos el ${p.vuelve}<small>horario normal</small></div><div class="tag" style="color:#00913E;background:#00913E1A">9:00 a 15:30</div></div></div>
-<div class="pie">${pieTxt}</div>${cta("Envía antes de las 18:00 en superenvios.app")}`, "align-items:center;text-align:center")}`); };
+<div class="pie" style="font-size:${s ? 25 : 22}px">${pieTxt}</div>${cta("Envía antes de las 18:00 en superenvios.app")}`, "align-items:center;text-align:center")}`); };
 
-// HCER · día cerrado (p = { h, tema, saludo: "¡Feliz Navidad!", vuelve: "mañana sábado 26" })
-export const HCER = (p) => { const h = p.h, s = st(h), ano = p.tema === "ano", col = ano ? "#fff" : "#0E5A2C";
-  return page(1080, h, CSS, `${ano ? `<div class="noche"></div>${confeti(s ? 30 : 22, 5, h)}` : `<div style="position:absolute;inset:0;background:#FFF9EC"></div>`}${logoH(h, ano ? "blanco" : "verde")}
-${marco(h, s ? 30 : 18, `
-<div class="h1" style="font-size:${s ? 112 : 96}px;color:${ano ? "#FCE27A" : "#E0302B"};text-shadow:none">${p.saludo}</div>
+// HCER · día cerrado (p = { h, tema, saludo, vuelve, foto, pos })
+export const HCER = (p) => { const h = p.h, s = st(h), ano = p.tema === "ano";
+  const c = ano ? BASE.verde : BASE.crema, col = ano ? "#fff" : "#0E5A2C";
+  return page(1080, h, CSS, `${foto(p.foto, p.pos || "center", h, c, s ? 1250 : 900)}${ano ? deco("ano", h) : ""}${logoH(h)}
+${marco(h, s ? 26 : 14, `
+<div class="h1" style="font-size:${s ? 116 : 96}px;color:${ano ? "#FCE27A" : "#E0302B"};text-shadow:${ano ? "0 4px 18px rgba(0,0,0,.4)" : "0 2px 0 #fff"}">${p.saludo}</div>
 <div class="sub" style="font-size:${s ? 46 : 40}px;font-weight:700">Hoy estamos cerrados</div>
-${ano ? caja(s ? 420 : 340, s ? 340 : 272, copas(0, 0, s ? 420 : 340)) : caja(s ? 380 : 290, s ? 475 : 362, arbol(0, 0, s ? 380 : 290))}
-<div class="sub" style="font-size:${s ? 42 : 36}px">Volvemos ${p.vuelve}<br><b style="color:${ano ? "#FCE27A" : "#00913E"}">de 9:00 a 15:30</b></div>
-<div class="pie" style="font-size:24px">Lo que nos envíes hoy se procesa ${p.vuelve.replace("mañana ", "el ")} desde las 9:00.</div>`, `align-items:center;text-align:center;color:${col}`)}`); };
+<div class="sub" style="font-size:${s ? 40 : 34}px">Volvemos ${p.vuelve} <b style="color:${ano ? "#FCE27A" : "#00913E"}">de 9:00 a 15:30</b></div>
+<div class="pie" style="font-size:${s ? 25 : 22}px">Lo que nos envíes hoy se procesa ${p.vuelve.replace("mañana ", "el ")} desde las 9:00.</div>`, `align-items:center;text-align:center;color:${col}`)}`); };
 
-// HVOL · volvimos (p = { h, tema, tit, sub })
+// HVOL · volvimos (p = { h, tema, tit, sub, foto, pos })
 export const HVOL = (p) => { const h = p.h, s = st(h);
-  return page(1080, h, CSS, `${fondo(p.tema, h)}${logoH(h)}${marco(h, s ? 36 : 24, `
+  return page(1080, h, CSS, `${foto(p.foto, p.pos || "center", h, BASE.verde, s ? 1080 : 700)}${deco(p.tema, h)}${logoH(h)}${marco(h, s ? 30 : 18, `
 <div class="kick" style="background:#00913E">Abiertos</div>
-<div class="h1" style="font-size:${s ? 120 : 100}px">${p.tit}</div>
-<div class="sub" style="font-size:${s ? 38 : 32}px">${p.sub}</div>
-<div class="cal"><div class="d"><div class="dot" style="background:#00913E"></div><div class="n">Hoy sábado<small>horario normal</small></div><div class="tag" style="color:#00913E;background:#00913E1A">9:00 a 15:30</div></div>
+<div class="h1" style="font-size:${s ? 116 : 92}px">${p.tit}</div>
+<div class="sub" style="font-size:${s ? 36 : 30}px;${sh}">${p.sub}</div>
+<div class="cal${s ? "" : " cp"}"><div class="d"><div class="dot" style="background:#00913E"></div><div class="n">Hoy sábado<small>horario normal</small></div><div class="tag" style="color:#00913E;background:#00913E1A">9:00 a 15:30</div></div>
 <div class="d"><div class="dot" style="background:#00913E"></div><div class="n">Lunes a viernes<small>desde el lunes</small></div><div class="tag" style="color:#00913E;background:#00913E1A">9:00 a 18:45</div></div></div>
 ${cta("Envía en superenvios.app")}`)}`); };
